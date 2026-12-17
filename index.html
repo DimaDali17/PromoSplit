@@ -103,7 +103,7 @@ table.res{width:100%;border-collapse:collapse;font-size:13px;white-space:nowrap}
 <script>
 const C_WHAT="Маркетинг",C_GROUP="Реклама",C_SPEC="реклама WB";
 /* Справочники «глубины» по кабинетам (одинаковая структура, разные ИП):
-   api1 = EF, api2 = EZFR. Используются только для «глубины» в ключе «Предмет;Артикул».
+   api1 = EF, api2 = EZFR. Используются только для «глубины» в ключе «Предмет;Артикул» (без разделителя в значении).
    Предмет берётся напрямую из ответа WB, справочник для него не нужен. */
 const SHEET_URLS={
   api1:"https://docs.google.com/spreadsheets/d/e/2PACX-1vRd-F9AS2AOqG3-_39PX6jHwU-5fYDYuojWhuz07tZM7qkIxxCZriy-fQiqxmwYPFm3Za82g-dU1T7B/pub?gid=1840530356&single=true&output=csv",
@@ -166,9 +166,9 @@ function loadArticleCSV(text){
   return m;
 }
 function artLookup(sku){const a=artMap.get(String(sku).trim().toLowerCase());return a||{predmet:'',glubina:''};}
-/* Колонка «Предмет;Артикул продавца» = «Предмет» + ";" + «Артикул.Глубина» из справочника,
-   напр. "Туники;Pareo.EFV.rubah.white". Если чего-то в справочнике нет — подставляем что есть. */
-function buildKey(sku,subj){const a=artLookup(sku);const pred=a.predmet||subj||'';const depth=a.glubina||sku;return pred+';'+depth;}
+/* Колонка «Предмет;Артикул продавца» = «Предмет» + «Артикул.Глубина» из справочника,
+   напр. "ТуникиPareo.EFV.rubah.white". Если чего-то в справочнике нет — подставляем что есть. */
+function buildKey(sku,subj){const a=artLookup(sku);const pred=a.predmet||subj||'';const depth=a.glubina||sku;return pred+depth;}
 const ordBody=document.querySelector('#ordTbl tbody');
 const wkBody=document.querySelector('#wkTbl tbody');
 function addOrd(sku='',subj='',val=''){const tr=document.createElement('tr');tr.innerHTML=`<td><input class="mono" value="${sku}" placeholder="Pantal.SK.01"></td><td><input value="${subj}" placeholder="Футболки"></td><td><input class="mono" inputmode="numeric" value="${val}" placeholder="5000"></td><td class="del"><button class="xbtn" onclick="this.closest('tr').remove()">×</button></td>`;ordBody.appendChild(tr);}
